@@ -1,0 +1,43 @@
+{
+  "name": "wysiwyg-md",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open-source, backend-independent visual Markdown editor for MCP Apps with a Rails 8 reference backend",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/librenews/wysiwyg.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/mcp-editor",
+    "apps/standalone"
+  ],
+  "scripts": {
+    "build:packages": "tsc -b packages/document-protocol packages/editor packages/mcp-adapter",
+    "build:packages:watch": "tsc -b -w packages/document-protocol packages/editor packages/mcp-adapter",
+    "build": "npm run build:packages && npm run build --workspace=@wysiwyg-md/mcp-editor && npm run build --workspace=@wysiwyg-md/standalone",
+    "build:mcp": "npm run build:packages && npm run build --workspace=@wysiwyg-md/mcp-editor",
+    "build:standalone": "npm run build:packages && npm run build --workspace=@wysiwyg-md/standalone",
+    "typecheck": "tsc -b packages/document-protocol packages/editor packages/mcp-adapter apps/mcp-editor apps/standalone",
+    "pretest": "npm run build:packages",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "verify:boundaries": "node scripts/verify-boundaries.mjs",
+    "verify:downstream": "node scripts/verify-downstream-consumption.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "26.6.11",
+    "jsdom": "31.0.1",
+    "typescript": "5.9.3",
+    "vite": "8.4.1",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "5.1.2"
+  }
+}

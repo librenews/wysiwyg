@@ -1,0 +1,53 @@
+<% content_for :title, "Connected MCP Clients — wysiwyg.md" %>
+
+<section class="card">
+  <h1>Connected MCP Clients</h1>
+  <p class="muted">
+    Review OAuth 2.1 clients authorized to access your Markdown workspace. Revoking a client immediately invalidates all of its access tokens, refresh tokens, and authorization grants.
+  </p>
+
+  <% if @connections.any? %>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Client</th>
+            <th scope="col">Scopes</th>
+            <th scope="col">Active Tokens</th>
+            <th scope="col">Last Authorized</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @connections.each do |conn| %>
+            <% app = conn[:application] %>
+            <tr>
+              <td>
+                <strong><%= app.name %></strong>
+                <div class="muted" style="font-size:0.825rem;word-break:break-all;">
+                  <code><%= app.uid %></code>
+                </div>
+              </td>
+              <td>
+                <% conn[:scopes].sort.each do |scope| %>
+                  <code><%= scope %></code>
+                <% end %>
+              </td>
+              <td><%= conn[:active_token_count] %></td>
+              <td class="muted"><%= conn[:last_authorized_at].utc.strftime("%Y-%m-%d %H:%M UTC") %></td>
+              <td>
+                <%= button_to "Revoke",
+                      account_connection_path(app.id),
+                      method: :delete,
+                      class: "btn btn-danger",
+                      form_class: "btn-inline-form" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="muted">No active connected MCP clients.</p>
+  <% end %>
+</section>

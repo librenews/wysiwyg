@@ -1,0 +1,74 @@
+<% content_for :title, "Authorize MCP Client — wysiwyg.md" %>
+<% app = @pre_auth.client.application %>
+<% requested_scopes = @pre_auth.scopes.to_a %>
+<% redirect_host = (URI.parse(@pre_auth.redirect_uri).host rescue @pre_auth.redirect_uri) %>
+
+<section class="card card-narrow">
+  <h1>Authorize MCP Client</h1>
+  <p>
+    <strong><%= @pre_auth.client.name %></strong> is requesting access to your
+    <strong>wysiwyg.md</strong> account (<%= current_user.email_address %>).
+  </p>
+
+  <div class="field" style="font-size:0.875rem;">
+    <div><span class="muted">Client ID:</span> <code><%= @pre_auth.client.uid %></code></div>
+    <% if app.respond_to?(:client_uri) && app.client_uri.present? %>
+      <div><span class="muted">Client Website:</span> <code><%= app.client_uri %></code></div>
+    <% end %>
+    <div><span class="muted">Callback Host:</span> <code><%= redirect_host %></code></div>
+    <div><span class="muted">Target Resource:</span> <code><%= params[:resource] %></code></div>
+  </div>
+
+  <% if requested_scopes.include?("documents:write") %>
+    <div class="banner-danger" role="note">
+      <strong>Destructive write permission requested:</strong>
+      <code>documents:write</code> allows this client to create, modify, rename, and
+      <strong>permanently delete</strong> Markdown documents in your account.
+    </div>
+  <% end %>
+
+  <h2>Requested Permissions</h2>
+  <ul class="scope-list">
+    <% requested_scopes.each do |scope| %>
+      <li>
+        <code><%= scope %></code> —
+        <% case scope %>
+        <% when "documents:read" %>
+          List, inspect, and open your Markdown documents in the visual editor.
+        <% when "documents:write" %>
+          Create, edit, rename, and <strong>permanently delete</strong> your Markdown documents.
+        <% else %>
+          Access scope <code><%= scope %></code>.
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+
+  <div class="actions-row">
+    <%= form_tag oauth_authorization_path, method: :post, class: "btn-inline-form" do %>
+      <%= hidden_field_tag :client_id, @pre_auth.client.uid, id: nil %>
+      <%= hidden_field_tag :redirect_uri, @pre_auth.redirect_uri, id: nil %>
+      <%= hidden_field_tag :state, @pre_auth.state, id: nil %>
+      <%= hidden_field_tag :response_type, @pre_auth.response_type, id: nil %>
+      <%= hidden_field_tag :response_mode, @pre_auth.response_mode, id: nil %>
+      <%= hidden_field_tag :scope, @pre_auth.scope, id: nil %>
+      <%= hidden_field_tag :code_challenge, @pre_auth.code_challenge, id: nil %>
+      <%= hidden_field_tag :code_challenge_method, @pre_auth.code_challenge_method, id: nil %>
+      <%= hidden_field_tag :resource, params[:resource], id: nil %>
+      <%= submit_tag "Approve access", class: "btn btn-primary" %>
+    <% end %>
+
+    <%= form_tag oauth_authorization_path, method: :delete, class: "btn-inline-form" do %>
+      <%= hidden_field_tag :client_id, @pre_auth.client.uid, id: nil %>
+      <%= hidden_field_tag :redirect_uri, @pre_auth.redirect_uri, id: nil %>
+      <%= hidden_field_tag :state, @pre_auth.state, id: nil %>
+      <%= hidden_field_tag :response_type, @pre_auth.response_type, id: nil %>
+      <%= hidden_field_tag :response_mode, @pre_auth.response_mode, id: nil %>
+      <%= hidden_field_tag :scope, @pre_auth.scope, id: nil %>
+      <%= hidden_field_tag :code_challenge, @pre_auth.code_challenge, id: nil %>
+      <%= hidden_field_tag :code_challenge_method, @pre_auth.code_challenge_method, id: nil %>
+      <%= hidden_field_tag :resource, params[:resource], id: nil %>
+      <%= submit_tag "Deny", class: "btn" %>
+    <% end %>
+  </div>
+</section>

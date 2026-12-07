@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd /app/apps/rails
+
+if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
+  bundle exec rails db:prepare
+fi
+
+exec "$@"

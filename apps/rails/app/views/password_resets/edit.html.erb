@@ -1,0 +1,33 @@
+<% content_for :title, "Choose New Password — wysiwyg.md" %>
+
+<section class="card card-narrow">
+  <h1>Choose a new password</h1>
+  <p class="muted">
+    Resetting your password immediately revokes existing browser sessions and connected MCP client tokens.
+  </p>
+
+  <%= form_with url: password_reset_path(@token), method: :patch do %>
+    <div class="field">
+      <%= label_tag :reset_new_password, "New password" %>
+      <div class="input-row">
+        <%= password_field_tag :password,
+              nil,
+              id: "reset_new_password",
+              required: true,
+              minlength: 8,
+              maxlength: 72,
+              autofocus: true,
+              autocomplete: "new-password",
+              spellcheck: "false" %>
+        <button type="button" class="btn" data-toggle-password="reset_new_password" aria-pressed="false" aria-label="Show password">
+          Show
+        </button>
+      </div>
+      <div class="field-hint">Use 8 to 72 characters.</div>
+    </div>
+
+    <div class="actions-row">
+      <%= submit_tag "Update password", class: "btn btn-primary" %>
+    </div>
+  <% end %>
+</section>

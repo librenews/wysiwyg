@@ -1,0 +1,70 @@
+<% content_for :title, "wysiwyg.md — Markdown Workspace for MCP Agents" %>
+
+<section class="card">
+  <h1>Markdown Workspace for MCP Agents</h1>
+  <p class="muted">
+    Connect an MCP-compatible host to create, inspect, and visually edit Markdown documents with optimistic revision concurrency.
+  </p>
+
+  <h2>MCP Server Endpoint</h2>
+  <div class="endpoint-box">
+    <span id="mcp-endpoint-url"><%= @mcp_endpoint_url %></span>
+    <button type="button" class="btn" data-copy-text="<%= @mcp_endpoint_url %>" aria-label="Copy MCP endpoint URL">
+      Copy URL
+    </button>
+  </div>
+</section>
+
+<% if authenticated? %>
+  <% unless current_user.email_verified? %>
+    <div class="banner-warning" role="status">
+      <strong>Email verification required for OAuth client connections.</strong>
+      Verify your email address before authorizing MCP hosts.
+      <div class="actions-row">
+        <%= button_to "Resend verification email", email_verification_path, method: :post, class: "btn" %>
+      </div>
+    </div>
+  <% end %>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;">
+      <h2 style="margin:0;">Account Summary</h2>
+      <%= link_to "Manage Connected Clients (#{@active_connection_count})", account_connections_path, class: "btn" %>
+    </div>
+
+    <h3 style="font-size:1.05rem;margin-top:1.25rem;">Recent Documents</h3>
+    <% if @documents.any? %>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Title</th>
+              <th scope="col">Revision</th>
+              <th scope="col">Updated</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @documents.each do |doc| %>
+              <tr>
+                <td><%= doc.title %></td>
+                <td><code>rev <%= doc.revision %></code></td>
+                <td class="muted"><%= doc.updated_at.utc.strftime("%Y-%m-%d %H:%M UTC") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <p class="muted">No documents yet. Connect your MCP host to <code><%= @mcp_endpoint_url %></code> and ask it to create or open a Markdown document.</p>
+    <% end %>
+  </section>
+<% else %>
+  <section class="card">
+    <h2>Get Started</h2>
+    <ol>
+      <li><%= link_to "Create an account", new_registration_path %> and verify your email address.</li>
+      <li>Add <code><%= @mcp_endpoint_url %></code> as a remote MCP server in your MCP host.</li>
+      <li>Approve OAuth 2.1 access in your browser to inspect and visually edit Markdown inside your host.</li>
+    </ol>
+  </section>
+<% end %>

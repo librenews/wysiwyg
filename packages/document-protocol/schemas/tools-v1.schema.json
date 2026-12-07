@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wysiwyg.md/schemas/v1/tools.schema.json",
+  "title": "WysiwygMdToolSchemasV1",
+  "$defs": {
+    "DocumentSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "revision", "updated_at"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S" },
+        "revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "updated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "MarkdownDocument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "markdown", "revision", "updated_at"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200, "pattern": "\\S" },
+        "markdown": { "type": "string" },
+        "revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "updated_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "ToolError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["error"],
+      "properties": {
+        "error": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["code", "message"],
+          "properties": {
+            "code": {
+              "type": "string",
+              "enum": [
+                "not_found",
+                "forbidden",
+                "conflict",
+                "invalid_input",
+                "too_large",
+                "unauthenticated",
+                "unavailable",
+                "unknown"
+              ]
+            },
+            "message": { "type": "string", "minLength": 1 },
+            "current_revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+          }
+        }
+      }
+    },
+    "CreateDocumentInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "markdown": { "type": "string" }
+      }
+    },
+    "ListDocumentsInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "limit": { "type": "integer", "minimum": 1, "maximum": 50 },
+        "cursor": { "type": "string", "minLength": 1, "maxLength": 512 }
+      }
+    },
+    "GetDocumentInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 255 }
+      }
+    },
+    "OpenDocumentInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 255 }
+      }
+    },
+    "UpdateDocumentInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "markdown", "expected_revision"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "markdown": { "type": "string" },
+        "expected_revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+      }
+    },
+    "RenameDocumentInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "expected_revision"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "expected_revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+      }
+    },
+    "DeleteDocumentInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "expected_revision", "confirm"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "expected_revision": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "confirm": { "type": "boolean", "const": true }
+      }
+    },
+    "SingleDocumentResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document"],
+      "properties": {
+        "document": { "$ref": "#/$defs/MarkdownDocument" }
+      }
+    },
+    "ListDocumentsResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["documents", "next_cursor"],
+      "properties": {
+        "documents": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/DocumentSummary" }
+        },
+        "next_cursor": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "DeleteDocumentResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "deleted"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 255 },
+        "deleted": { "type": "boolean", "const": true }
+      }
+    }
+  }
+}

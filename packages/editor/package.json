@@ -1,0 +1,49 @@
+{
+  "name": "@wysiwyg-md/editor",
+  "version": "0.1.0",
+  "description": "Backend-neutral visual (Milkdown Crepe) and raw Markdown editor component with optimistic revision state machine",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/librenews/wysiwyg.git",
+    "directory": "packages/editor"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./headless": {
+      "types": "./dist/headless.d.ts",
+      "default": "./dist/headless.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b .",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@milkdown/crepe": "7.24.0",
+    "@milkdown/kit": "7.24.0",
+    "@wysiwyg-md/document-protocol": "^0.1.0",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
+    "unified": "11.0.5"
+  }
+}

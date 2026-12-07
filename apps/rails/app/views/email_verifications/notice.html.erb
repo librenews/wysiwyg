@@ -1,0 +1,19 @@
+<% content_for :title, "Verify Your Email — wysiwyg.md" %>
+
+<section class="card card-narrow">
+  <h1>Verify your email address</h1>
+  <p>
+    We sent a single-use verification link to <strong><%= current_user.email_address %></strong>.
+  </p>
+  <p class="muted">
+    You must verify your email address before authorizing MCP hosts via OAuth 2.1.
+  </p>
+
+  <div class="actions-row">
+    <%= button_to "Resend verification link",
+          email_verification_path(return_to: @return_to),
+          method: :post,
+          class: "btn btn-primary" %>
+    <%= link_to "Back to workspace", root_path, class: "btn" %>
+  </div>
+</section>

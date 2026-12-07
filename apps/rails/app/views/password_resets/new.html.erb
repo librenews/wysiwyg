@@ -1,0 +1,23 @@
+<% content_for :title, "Reset Password — wysiwyg.md" %>
+
+<section class="card card-narrow">
+  <h1>Reset password</h1>
+  <p class="muted">Enter your account email address to receive a single-use password reset link.</p>
+
+  <%= form_with url: password_resets_path, method: :post do %>
+    <div class="field">
+      <%= label_tag :email_address, "Email address" %>
+      <%= email_field_tag :email_address,
+            nil,
+            required: true,
+            autofocus: true,
+            autocomplete: "username",
+            spellcheck: "false" %>
+    </div>
+
+    <div class="actions-row">
+      <%= submit_tag "Send reset link", class: "btn btn-primary" %>
+      <%= link_to "Back to sign in", new_session_path %>
+    </div>
+  <% end %>
+</section>

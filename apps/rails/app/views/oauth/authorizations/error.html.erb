@@ -1,0 +1,13 @@
+<% content_for :title, "Authorization Error — wysiwyg.md" %>
+<% err = local_assigns[:error_response] ? error_response : @pre_auth&.error_response %>
+
+<section class="card card-narrow">
+  <h1>Authorization Request Rejected</h1>
+  <div class="flash flash-alert" role="alert">
+    <%= err&.body&.dig(:error_description) || "The OAuth authorization request is invalid." %>
+  </div>
+  <p class="muted">
+    Return to your MCP client and verify its client ID, redirect URI, and PKCE parameters.
+  </p>
+  <%= link_to "Return to workspace", root_path, class: "btn" %>
+</section>

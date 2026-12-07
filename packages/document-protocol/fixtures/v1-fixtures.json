@@ -1,0 +1,153 @@
+{
+  "version": "1.0.0",
+  "limits": {
+    "max_title_chars": 200,
+    "max_markdown_bytes": 262144,
+    "default_list_limit": 20,
+    "max_list_limit": 50
+  },
+  "valid_documents": [
+    {
+      "name": "basic_commonmark",
+      "document": {
+        "id": "550e8400-e29b-41d4-a716-446655440000",
+        "title": "Release Notes",
+        "markdown": "# Release Notes\n\n- Added visual editor\n- Added raw Markdown mode\n",
+        "revision": 1,
+        "updated_at": "2026-12-07T14:00:00Z"
+      }
+    },
+    {
+      "name": "unicode_emoji_gfm",
+      "document": {
+        "id": "doc_opaque_non_uuid_42",
+        "title": "日本語 & Emoji 🚀 Spec",
+        "markdown": "## Tasks\n\n- [x] Verify UTF-8 bytes (café, 漢字, 🧪)\n- [ ] Check GFM table\n\n| Feature | Status |\n| --- | --- |\n| Crepe | Ready |\n",
+        "revision": 12,
+        "updated_at": "2026-12-07T14:30:00.123Z"
+      }
+    },
+    {
+      "name": "empty_markdown",
+      "document": {
+        "id": "550e8400-e29b-41d4-a716-446655440001",
+        "title": "Untitled Draft",
+        "markdown": "",
+        "revision": 1,
+        "updated_at": "2026-12-07T15:00:00Z"
+      }
+    }
+  ],
+  "invalid_documents": [
+    {
+      "name": "blank_title",
+      "reason": "invalid_input",
+      "document": {
+        "id": "550e8400-e29b-41d4-a716-446655440002",
+        "title": "   ",
+        "markdown": "hello",
+        "revision": 1,
+        "updated_at": "2026-12-07T15:00:00Z"
+      }
+    },
+    {
+      "name": "zero_revision",
+      "reason": "invalid_input",
+      "document": {
+        "id": "550e8400-e29b-41d4-a716-446655440003",
+        "title": "Bad Revision",
+        "markdown": "hello",
+        "revision": 0,
+        "updated_at": "2026-12-07T15:00:00Z"
+      }
+    },
+    {
+      "name": "extra_rails_attribute",
+      "reason": "invalid_input",
+      "document": {
+        "id": "550e8400-e29b-41d4-a716-446655440004",
+        "title": "Rails Leak",
+        "markdown": "hello",
+        "revision": 1,
+        "updated_at": "2026-12-07T15:00:00Z",
+        "user_id": "secret-user"
+      }
+    }
+  ],
+  "markdown_fidelity_fixtures": [
+    {
+      "name": "setext_and_reference_links",
+      "supported_visual": true,
+      "markdown": "Architecture Overview\n=====================\n\nRead the [MCP Spec][mcp] for details.\n\n[mcp]: https://modelcontextprotocol.io\n"
+    },
+    {
+      "name": "crlf_line_endings",
+      "supported_visual": true,
+      "markdown": "# CRLF Heading\r\n\r\nFirst paragraph.\r\n\r\n- Item 1\r\n- Item 2\r\n"
+    },
+    {
+      "name": "nested_lists_and_code_fences",
+      "supported_visual": true,
+      "markdown": "1. First step\n   - Nested bullet\n   - Second nested bullet\n2. Second step\n\n```ts\nconst greeting: string = \"hello\";\n```\n"
+    },
+    {
+      "name": "escaped_punctuation_and_quotes",
+      "supported_visual": true,
+      "markdown": "> Quoted \\*literal asterisks\\* and \\[brackets\\].\n\n---\n\nParagraph with `inline *code*`.\n"
+    },
+    {
+      "name": "yaml_front_matter_fallback",
+      "supported_visual": false,
+      "unsupported_reason": "Front matter",
+      "markdown": "---\ntitle: Custom Front Matter\ntags:\n  - mcp\n---\n\n# Body Heading\n"
+    },
+    {
+      "name": "raw_html_script_fallback",
+      "supported_visual": false,
+      "unsupported_reason": "Raw HTML",
+      "markdown": "# Heading\n\n<div class=\"callout\">Custom HTML</div>\n\n<script>alert('xss')</script>\n"
+    },
+    {
+      "name": "custom_directive_fallback",
+      "supported_visual": false,
+      "unsupported_reason": "Custom directive or MDX",
+      "markdown": "# Guide\n\n:::warning\nDo not drop directives.\n:::\n"
+    },
+    {
+      "name": "external_image_no_autofetch_fallback",
+      "supported_visual": false,
+      "unsupported_reason": "External or embedded image syntax (external image fetching disabled)",
+      "markdown": "# Tracking Pixel Test\n\n![tracker](https://evil.example.test/pixel.png)\n"
+    }
+  ],
+  "tool_error_examples": [
+    {
+      "name": "conflict_error",
+      "payload": {
+        "error": {
+          "code": "conflict",
+          "message": "Document changed",
+          "current_revision": 8
+        }
+      }
+    },
+    {
+      "name": "not_found_error",
+      "payload": {
+        "error": {
+          "code": "not_found",
+          "message": "Document not found"
+        }
+      }
+    },
+    {
+      "name": "too_large_error",
+      "payload": {
+        "error": {
+          "code": "too_large",
+          "message": "Markdown exceeds 262144 byte limit"
+        }
+      }
+    }
+  ]
+}

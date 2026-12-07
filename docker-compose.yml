@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wysiwyg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+      POSTGRES_DB: ${POSTGRES_DB:-wysiwyg_md_production}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-wysiwyg} -d $${POSTGRES_DB:-wysiwyg_md_production}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${BIND_PORT:-3000}:3000"
+    environment:
+      RAILS_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-wysiwyg}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-wysiwyg_md_production}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?SECRET_KEY_BASE must be set}
+      APP_BASE_URL: ${APP_BASE_URL:?APP_BASE_URL must be set to canonical HTTPS origin}
+      FORCE_SSL: ${FORCE_SSL:-true}
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-true}
+      ALLOW_CIMD: ${ALLOW_CIMD:-true}
+      ALLOW_LEGACY_DCR: ${ALLOW_LEGACY_DCR:-true}
+      REQUIRE_VERIFIED_EMAIL_FOR_OAUTH: ${REQUIRE_VERIFIED_EMAIL_FOR_OAUTH:-true}
+      MCP_ALLOWED_CORS_ORIGINS: ${MCP_ALLOWED_CORS_ORIGINS:-}
+      MAILER_FROM_ADDRESS: ${MAILER_FROM_ADDRESS:-noreply@wysiwyg.example.com}
+      SMTP_ADDRESS: ${SMTP_ADDRESS:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_DOMAIN: ${SMTP_DOMAIN:-}
+
+volumes:
+  postgres_data:

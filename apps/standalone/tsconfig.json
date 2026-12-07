@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "./src",
+    "outDir": "./dist-ts",
+    "noEmit": true
+  },
+  "references": [
+    { "path": "../../packages/document-protocol" },
+    { "path": "../../packages/editor" }
+  ],
+  "include": ["src/**/*"]
+}

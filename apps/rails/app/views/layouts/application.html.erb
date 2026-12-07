@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title><%= content_for(:title) || "wysiwyg.md — Hosted Markdown MCP Workspace" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app %>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <%= link_to "wysiwyg.md", root_path, class: "brand" %>
+        <nav class="site-nav" aria-label="Account navigation">
+          <% if authenticated? %>
+            <span class="muted"><%= current_user.email_address %></span>
+            <%= link_to "Connected Clients", account_connections_path %>
+            <%= button_to "Sign out", session_path, method: :delete, class: "btn", form_class: "btn-inline-form" %>
+          <% else %>
+            <%= link_to "Sign in", new_session_path %>
+            <%= link_to "Create account", new_registration_path, class: "btn btn-primary" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="site-main">
+      <% if flash[:notice].present? %>
+        <div class="flash flash-notice" role="status"><%= flash[:notice] %></div>
+      <% end %>
+      <% if flash[:alert].present? %>
+        <div class="flash flash-alert" role="alert"><%= flash[:alert] %></div>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <%= javascript_tag nonce: true do %>
+      document.addEventListener("click", function (event) {
+        var toggle = event.target.closest("[data-toggle-password]");
+        if (toggle) {
+          var targetId = toggle.getAttribute("data-toggle-password");
+          var input = document.getElementById(targetId);
+          if (input) {
+            var nextType = input.type === "password" ? "text" : "password";
+            input.type = nextType;
+            toggle.setAttribute("aria-pressed", String(nextType === "text"));
+            toggle.textContent = nextType === "text" ? "Hide" : "Show";
+          }
+        }
+
+        var copyBtn = event.target.closest("[data-copy-text]");
+        if (copyBtn && navigator.clipboard) {
+          var text = copyBtn.getAttribute("data-copy-text");
+          navigator.clipboard.writeText(text).then(function () {
+            var original = copyBtn.textContent;
+            copyBtn.textContent = "Copied";
+            setTimeout(function () { copyBtn.textContent = original; }, 1600);
+          });
+        }
+      });
+    <% end %>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wysiwyg.md/schemas/v1/document.schema.json",
+  "title": "MarkdownDocument",
+  "description": "Portable v1 MarkdownDocument wire representation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "markdown", "revision", "updated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "description": "Opaque document identifier (UUID in Rails reference backend)"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "\\S",
+      "description": "Human-readable document title (nonblank after trimming, max 200 characters)"
+    },
+    "markdown": {
+      "type": "string",
+      "description": "Canonical UTF-8 Markdown source (max 256 KiB UTF-8 bytes enforced operationally)"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991,
+      "description": "Monotonically increasing revision integer >= 1 (safe JS integer)"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp of last committed revision"
+    }
+  }
+}

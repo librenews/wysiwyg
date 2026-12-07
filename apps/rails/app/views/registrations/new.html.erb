@@ -1,0 +1,51 @@
+<% content_for :title, "Create Account — wysiwyg.md" %>
+
+<section class="card card-narrow">
+  <h1>Create account</h1>
+  <p class="muted">Register with your email address to connect MCP clients to your Markdown workspace.</p>
+
+  <% if @user.errors.any? %>
+    <div class="flash flash-alert" role="alert">
+      <ul style="margin:0;padding-left:1.25rem;">
+        <% @user.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <%= form_with model: @user, url: registration_path do |f| %>
+    <%= hidden_field_tag :return_to, @return_to if @return_to.present? %>
+
+    <div class="field">
+      <%= f.label :email_address, "Email address" %>
+      <%= f.email_field :email_address,
+            required: true,
+            autofocus: true,
+            autocomplete: "username",
+            spellcheck: "false" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password, "Password", for: "registration_password" %>
+      <div class="input-row">
+        <%= f.password_field :password,
+              id: "registration_password",
+              required: true,
+              minlength: 8,
+              maxlength: 72,
+              autocomplete: "new-password",
+              spellcheck: "false" %>
+        <button type="button" class="btn" data-toggle-password="registration_password" aria-pressed="false" aria-label="Show password">
+          Show
+        </button>
+      </div>
+      <div class="field-hint">Use 8 to 72 characters.</div>
+    </div>
+
+    <div class="actions-row">
+      <%= f.submit "Create account", class: "btn btn-primary" %>
+      <%= link_to "Already have an account? Sign in", new_session_path(return_to: @return_to) %>
+    </div>
+  <% end %>
+</section>

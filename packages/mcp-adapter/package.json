@@ -1,0 +1,42 @@
+{
+  "name": "@wysiwyg-md/mcp-adapter",
+  "version": "0.1.0",
+  "description": "Configurable MCP Apps (SEP-1865) host bridge and DocumentAdapter for wysiwyg.md",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/librenews/wysiwyg.git",
+    "directory": "packages/mcp-adapter"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -b .",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/core": "2.4.0",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@wysiwyg-md/document-protocol": "^0.1.0",
+    "zod": "4.6.7"
+  }
+}

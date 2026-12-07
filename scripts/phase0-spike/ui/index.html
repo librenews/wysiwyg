@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:;">
+  <title>wysiwyg.md Phase 0 Spike</title>
+</head>
+<body>
+  <header class="header">
+    <h1 id="doc-title">Loading…</h1>
+    <div class="controls">
+      <span id="rev-badge" data-testid="rev-badge">rev -</span>
+      <span id="save-status" role="status" data-testid="save-status">Connecting…</span>
+      <button type="button" id="save-btn" data-testid="save-btn">Save</button>
+      <button type="button" id="copy-btn" data-testid="copy-btn">Copy Markdown</button>
+    </div>
+  </header>
+  <main>
+    <div id="editor-root" data-testid="editor-root"></div>
+    <div id="copy-fallback" hidden data-testid="copy-fallback">
+      <label for="fallback-textarea">Clipboard unavailable — copy selectable Markdown:</label>
+      <textarea id="fallback-textarea" readonly rows="6"></textarea>
+    </div>
+  </main>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
